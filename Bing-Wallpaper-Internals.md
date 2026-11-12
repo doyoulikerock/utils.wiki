@@ -4,8 +4,10 @@
 
 ## 실행 흐름
 
-1. **고정 확인**: 옵션 없이 실행됐는데 `~/.config/bing-wallpaper/pinned` 가 있으면 바로 종료합니다.
-2. **메타데이터 받기**: Bing API에서 이미지 정보를 받습니다. 네트워크가 아직 준비 안 됐으면 10초 간격으로 최대 12번(2분) 다시 시도합니다.
+1. **고정 확인**: 옵션 없이 실행됐는데 `~/.config/bing-wallpaper/pinned` 가 있으면, 고정할 때 저장한 부팅 ID(`/proc/sys/kernel/random/boot_id`)와 지금 부팅 ID를 비교합니다.
+   - 같으면 (같은 부팅 중): 바로 종료합니다.
+   - 다르면 (재부팅됨): 고정 파일을 지우고 계속 진행해서 가장 최근 이미지를 적용합니다.
+2. **메타데이터 받기**: Bing API에서 이미지 정보를 받습니다. 네트워크가 아직 준비 안 됐으면 10초 간격으로 최대 12번(2분) 다시 시도합니다. 끝까지 실패하면 `~/Pictures/BingWallpaper/` 에 받아둔 이미지 중 **날짜가 가장 최근인 것**으로 설정합니다. 다음 매시 실행에서 인터넷이 되면 최신 이미지로 다시 확인합니다.
    ```
    https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=ko-KR
    https://www.bing.com/HPImageArchive.aspx?format=js&idx=7&n=8&mkt=ko-KR   # 목록/선택 시 추가
@@ -53,6 +55,7 @@ API는 최근 약 16일치 이미지만 제공합니다. 그보다 오래된 이
 |---|---|---|
 | `BING_MKT` | `ko-KR` | Bing 마켓 (`en-US`, `ja-JP`, `en-GB` 등) |
 | `BING_DIR` | `~/Pictures/BingWallpaper` | 이미지 저장 위치 |
+| `BING_RETRIES` | `12` | 네트워크 재시도 횟수 (10초 간격) |
 | `KEEP_DAYS` | `30` | 이 일수가 지난 이미지 삭제 |
 
 한 번만 바꿔서 실행:

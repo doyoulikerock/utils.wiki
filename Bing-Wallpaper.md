@@ -7,7 +7,8 @@ Windows 11의 **Bing Wallpaper** 앱처럼, 매일 Bing 오늘의 이미지를 �
 - 한국 마켓(`ko-KR`) 이미지 = Windows(한국) Bing Wallpaper 앱과 같은 이미지
 - **UHD(3840×2160)** 해상도로 받고, UHD가 없으면 1920×1080으로 받음
 - systemd **user** timer로 동작하므로 root 권한이 필요 없고, 재부팅/로그인 후에도 자동으로 적용
-- 최근 약 16일치 이미지 중 하나를 골라 **고정(pin)** 할 수 있음 (Windows 앱에서 이전 이미지를 고르는 것과 같은 기능)
+- 최근 약 16일치 이미지 중 하나를 골라 **고정(pin)** 할 수 있음 (Windows 앱에서 이전 이미지를 고르는 것과 같은 기능). 고정은 재부팅 전까지 유지
+- 부팅 후에는 항상 가장 최근 이미지로 시작. 인터넷이 안 되면 받아둔 이미지 중 가장 최근 것 사용
 
 소스: [`wallpaper-ubuntu/`](https://github.com/doyoulikerock/utils/tree/main/wallpaper-ubuntu)
 

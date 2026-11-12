@@ -24,7 +24,7 @@ journalctl --user -u bing-wallpaper -n 30
 
 ## 배경화면이 매일 안 바뀌어요
 
-1. 고정 상태인지 확인합니다. 로그에 `pinned to ... — skip` 이 보이면 고정된 상태입니다.
+1. 고정 상태인지 확인합니다. 로그에 `pinned to ... — skip` 이 보이면 고정된 상태입니다. 고정은 재부팅하면 풀리고, 바로 풀려면 `--unpin` 을 실행합니다.
    ```bash
    cat ~/.config/bing-wallpaper/pinned
    bing-wallpaper --unpin
@@ -46,7 +46,7 @@ journalctl --user -u bing-wallpaper -n 30
 
 ## 원하는 이미지가 목록에 없어요
 
-Bing API는 최근 약 16일치만 제공합니다. 그보다 오래된 이미지는 받을 수 없습니다. 예전에 받아둔 이미지가 `~/Pictures/BingWallpaper/` 에 있다면 GNOME 설정 → 배경에서 직접 고를 수 있습니다. 이때는 `bing-wallpaper --idx 0` 처럼 아무 이미지나 한 번 골라 고정 상태로 만들어 두어야 타이머가 덮어쓰지 않습니다. 그 뒤에 GNOME 설정에서 원하는 파일을 고르세요.
+Bing API는 최근 약 16일치만 제공합니다. 그보다 오래된 이미지는 받을 수 없습니다. 예전에 받아둔 이미지가 `~/Pictures/BingWallpaper/` 에 있다면 GNOME 설정 → 배경에서 직접 고를 수 있습니다. 이때는 `bing-wallpaper --idx 0` 처럼 아무 이미지나 한 번 골라 고정 상태로 만들어 두어야 타이머가 덮어쓰지 않습니다. 그 뒤에 GNOME 설정에서 원하는 파일을 고르세요. 이 방법도 재부팅 전까지만 유지됩니다.
 
 ## `--pick` 창이 안 떠요
 
