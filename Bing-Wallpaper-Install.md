@@ -38,7 +38,7 @@ cd utils/wallpaper-ubuntu
 | `~/.local/bin/bing-wallpaper` | 이미지 다운로드 + 배경화면 설정 스크립트 |
 | `~/.config/systemd/user/bing-wallpaper.service` | 1회 실행 유닛. GNOME 로그인 시 자동 실행 |
 | `~/.config/systemd/user/bing-wallpaper.timer` | 매일 17:05 KST + 매시 정각 실행. 꺼져 있던 동안 놓친 실행은 부팅 후 보충 |
-| `~/Pictures/BingWallpaper/` | 받은 이미지 (`YYYYMMDD_이름.jpg`). 30일 지나면 자동 삭제 |
+| `~/Pictures/BingWallpaper/` | 받은 이미지 (`YYYYMMDD_이름.jpg`). 최신 7장만 보관 |
 | `~/.config/bing-wallpaper/pinned` | 고정 상태 파일 (이미지 파일명 + 부팅 ID). 같은 부팅 동안 자동 갱신 중지 |
 
 ## 업데이트

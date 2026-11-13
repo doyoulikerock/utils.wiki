@@ -18,7 +18,7 @@
    - `org.gnome.desktop.background picture-uri`, `picture-uri-dark` (키가 있는 경우만), `picture-options = zoom`
    - `org.gnome.desktop.screensaver picture-uri` (잠금화면)
 6. **알림**: 새로 적용했을 때 이미지 설명을 데스크톱 알림으로 보여줍니다.
-7. **정리**: `KEEP_DAYS`(30일)가 지난 이미지를 지웁니다. 현재 배경화면 파일은 지우지 않습니다.
+7. **정리**: 파일명의 날짜 기준으로 최신 `BING_KEEP`(7)장만 남기고 지웁니다. 현재 배경화면 파일은 오래됐어도 지우지 않습니다.
 
 같은 이미지면 다운로드와 적용을 모두 건너뛰므로 매시 실행해도 부담이 없습니다.
 
@@ -47,7 +47,7 @@ Bing API의 `fullstartdate` 는 UTC 기준이고, 마켓마다 이미지가 바�
 
 그래서 `ko-KR` 에서는 **한국시간 오전~오후 5시 전에는 전날 날짜 이미지가 최신**입니다. 정상 동작입니다. Windows 앱도 같은 시각에 바뀝니다.
 
-API는 최근 약 16일치 이미지만 제공합니다. 그보다 오래된 이미지는 목록에 나오지 않습니다. 이미 받아둔 이미지는 `~/Pictures/BingWallpaper/` 에 30일 동안 남아 있습니다.
+API는 최근 약 16일치 이미지만 제공합니다. 그보다 오래된 이미지는 목록에 나오지 않습니다. 이미 받아둔 이미지는 `~/Pictures/BingWallpaper/` 에 최신 7장까지 남아 있습니다.
 
 ## 환경 변수
 
@@ -56,7 +56,7 @@ API는 최근 약 16일치 이미지만 제공합니다. 그보다 오래된 이
 | `BING_MKT` | `ko-KR` | Bing 마켓 (`en-US`, `ja-JP`, `en-GB` 등) |
 | `BING_DIR` | `~/Pictures/BingWallpaper` | 이미지 저장 위치 |
 | `BING_RETRIES` | `12` | 네트워크 재시도 횟수 (10초 간격) |
-| `KEEP_DAYS` | `30` | 이 일수가 지난 이미지 삭제 |
+| `BING_KEEP` | `7` | 보관할 이미지 수 (날짜 기준 최신 N장, Windows Bing Wallpaper 앱과 같음) |
 
 한 번만 바꿔서 실행:
 
@@ -75,7 +75,7 @@ systemctl --user edit bing-wallpaper.service
 ```ini
 [Service]
 Environment=BING_MKT=ja-JP
-Environment=KEEP_DAYS=60
+Environment=BING_KEEP=14
 ```
 
 마켓을 바꿨다면 1일 1회 실행 시각도 그 마켓의 교체 시각에 맞추는 게 좋습니다 (`systemctl --user edit bing-wallpaper.timer`). 매시 실행이 있으므로 그대로 둬도 최대 1시간 안에는 반영됩니다.

@@ -11,6 +11,7 @@
 | `bing-wallpaper` | 가장 최근 이미지 적용. 고정 상태면 아무것도 하지 않음 (타이머가 실행하는 명령) |
 | `bing-wallpaper --list` | 최근 약 16일치 이미지 목록 (번호, 날짜, 설명). `*` = 현재 배경화면 |
 | `bing-wallpaper --pick` | 목록을 보여주고 번호를 입력받아 적용 + 고정 |
+| `bing-wallpaper --pick N` | 목록의 N번 이미지를 바로 적용 + 고정 (`--idx N` 과 같음) |
 | `bing-wallpaper --search 단어` | 설명/이름에 단어가 들어간 가장 최근 이미지 적용 + 고정 (대소문자 무시) |
 | `bing-wallpaper --date YYYYMMDD` | 해당 날짜 이미지 적용 + 고정 |
 | `bing-wallpaper --idx N` | `--list` 의 N번 이미지 적용 + 고정 (0 = 최신) |
@@ -36,6 +37,8 @@ $ bing-wallpaper --pick
 | 번호 | 그 이미지로 바꾸고 고정 |
 | `u` | 고정 해제, 오늘 이미지로 복귀 |
 | Enter | 아무것도 바꾸지 않고 종료 |
+
+번호를 이미 알면 `bing-wallpaper --pick 6` 처럼 바로 지정할 수 있습니다. 번호는 0 = 가장 최신이라 **날마다 하나씩 밀립니다**. 지정하기 전에 `--list` 로 확인하세요.
 
 터미널 없이 실행하면 (예: `Alt+F2` 에 `bing-wallpaper --pick` 입력) **zenity 선택 창**이 뜹니다. 현재 배경화면이 미리 선택되어 있습니다.
 
